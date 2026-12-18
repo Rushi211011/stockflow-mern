@@ -1,45 +1,66 @@
-# StockFlow — Inventory & Dispatch Tracker (MERN Stack)
+# StockFlow – Inventory & Dispatch Tracker
 
-## 1. Project Name & Description
-**StockFlow** is a full-stack inventory and dispatch management application built with the MERN stack. It solves a practical problem faced by small manufacturing and packaging units: tracking raw materials, finished goods, approval statuses, and low-stock alerts without relying on scattered spreadsheets or notebooks.
+StockFlow is a full-stack MERN application for tracking raw materials, finished goods, approval statuses, quick stock adjustments, and low-stock alerts without relying on scattered spreadsheets or notebooks.
 
-## 2. Features & Functionality
-- **Inventory Dashboard:** Real-time summary cards showing Total SKUs, Low Stock Alerts, and Pending Approvals.
-- **Full CRUD Operations:** Create, view, edit, and delete inventory items with SKU, category, quantity, unit, reorder level, and status.
-- **Quick Stock Adjustments:** One-click `+5 IN` (restock) and `-5 OUT` (dispatch) actions backed by server-side stock checks.
-- **Search & Filtering:** Search by SKU or item name, filter by approval status (`Pending Approval`, `Approved`, `Dispatched`), and toggle `Low Stock Only`.
-- **Validation & Error Handling:** Prevents duplicate SKUs (`409 Conflict`), negative stock dispatches (`400 Bad Request`), invalid MongoDB ObjectIds (`400`), and missing required fields (`400`).
+## Current capabilities
+- React (Vite) frontend with Axios API integration and responsive dashboard UI
+- Node.js + Express.js REST API with centralized error handling
+- MongoDB Atlas database integration via Mongoose ODM
+- Full CRUD operations for inventory items (SKU, name, category, quantity, unit, reorder level, status)
+- Status workflow (`Pending Approval`, `Approved`, `Dispatched`)
+- Quick stock adjustments (`+5 IN` restock / `-5 OUT` dispatch) with server-side negative stock prevention
+- Real-time dashboard KPIs: Total SKUs, Low Stock Alerts, and Pending Approvals
+- Search by SKU/name, filter by status, and `Low Stock Only` toggle
+- Server-side validation preventing duplicate SKUs (`409`), negative stock (`400`), invalid ObjectIds (`400`), and missing required fields (`400`)
 
-## 3. Technologies Used
-- **Frontend:** React.js (Vite), Axios, CSS3
-- **Backend:** Node.js, Express.js, CORS, dotenv
-- **Database:** MongoDB Atlas with Mongoose ODM
-- **AI Development Tool:** Code0 VS Code Extension (`frigga.code0`)
+## Requirements
+- Node.js 18+ (20 LTS recommended)
+- npm
+- MongoDB Atlas cluster (or local MongoDB instance)
+- Code0 VS Code Extension (`frigga.code0`)
 
-## 4. Application Architecture
-**Data Flow:** `React UI → Axios (itemApi.js) → Express Routes → Controller → Mongoose Model → MongoDB Atlas`
+## Run in VS Code
+1. Clone the repository and open the `stockflow-mern` folder in VS Code:
+   ```bash
+   git clone [https://github.com/Rushi211011/stockflow-mern.git](https://github.com/Rushi211011/stockflow-mern.git)
+   cd stockflow-mern
+   ```
+2. Open **Terminal → New Terminal** in the project root and install backend dependencies:
+   ```bash
+   cd backend
+   npm install
+   ```
+3. Configure environment variables. Copy `backend/.env.example` to `backend/.env` and add your MongoDB Atlas connection string:
+   ```env
+   PORT=5001
+   MONGO_URI=your_mongodb_atlas_connection_string
+   ```
+   *(Port `5001` is used to avoid conflict with macOS AirPlay Receiver on port `5000`. Keep `.env` private and never commit it.)*
+4. Start the backend server:
+   ```bash
+   npx nodemon server.js
+   ```
+   API health check: `http://localhost:5001/` (returns `{"message":"StockFlow API is running"}`).
+5. Open a **second terminal** in VS Code, install frontend dependencies, and start Vite:
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```
+6. Open `http://localhost:5173/` in your browser.
 
-```text
-stockflow-mern/
-├── backend/
-│   ├── config/db.js              # MongoDB connection
-│   ├── controllers/itemController.js
-│   ├── middleware/errorHandler.js
-│   ├── models/Item.js            # Mongoose schema & validation
-│   ├── routes/itemRoutes.js
-│   ├── .env.example
-│   ├── server.js
-│   └── package.json
-├── frontend/
-│   ├── src/
-│   │   ├── api/itemApi.js
-│   │   ├── components/
-│   │   │   ├── DashboardStats.jsx
-│   │   │   ├── ItemFormModal.jsx
-│   │   │   └── ItemTable.jsx
-│   │   ├── App.jsx
-│   │   ├── App.css
-│   │   └── main.jsx
-│   └── package.json
-├── screenshots/
-└── README.md
+## AI development experience (Code0)
+I used the **Code0 VS Code Extension (`frigga.code0`)** during development to assist with Mongoose schema constraints, Express controller logic, centralized error handling, React modal state management, and debugging. Every suggestion was independently tested against the live MongoDB Atlas database and frontend UI before keeping it in the codebase.
+
+
+## Production build
+```bash
+cd frontend
+npm run build
+npm run preview
+```
+The production frontend is generated in `frontend/dist/`. The Express/Node API runs separately with environment variables (`PORT`, `MONGO_URI`) configured on the host.
+
+
+## Tech stack
+React, JavaScript, Vite, Axios, CSS3, Node.js, Express.js, MongoDB Atlas, Mongoose, Code0 VS Code Extension (`frigga.code0`).
